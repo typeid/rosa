@@ -23,6 +23,7 @@ children:
     - name: external-auth-provider
     - name: iamserviceaccount
     - name: image-mirror
+    - name: kubeconfig
     - name: kubeletconfig
     - name: log-forwarder
     - name: machinepool
@@ -85,6 +86,7 @@ children:
   children:
     - name: openshift-client
     - name: rosa-client
+- name: get-token
 - name: edit
   children:
     - name: addon

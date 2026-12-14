@@ -31,8 +31,8 @@ var _ = Describe("RegisterCommands", func() {
 			Expect(commands).ToNot(BeEmpty())
 
 			// Verify the expected number of commands are registered
-			// As of this test, there should be 29 top-level commands
-			Expect(len(commands)).To(Equal(29))
+			// As of this test, there should be 30 top-level commands
+			Expect(len(commands)).To(Equal(30))
 
 			// Verify specific critical commands are present
 			commandNames := make(map[string]bool)
@@ -43,6 +43,7 @@ var _ = Describe("RegisterCommands", func() {
 			// Check for essential commands
 			expectedCommands := []string{
 				"completion",
+				"get-token",
 				"create",
 				"describe",
 				"delete",
@@ -109,7 +110,7 @@ var _ = Describe("RegisterCommands", func() {
 
 			// Both should have the same number of commands
 			Expect(firstCount).To(Equal(secondCount))
-			Expect(firstCount).To(Equal(29))
+			Expect(firstCount).To(Equal(30))
 		})
 	})
 })

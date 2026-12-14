@@ -30,6 +30,7 @@ import (
 	"github.com/openshift/rosa/cmd/create/iamserviceaccount"
 	"github.com/openshift/rosa/cmd/create/idp"
 	"github.com/openshift/rosa/cmd/create/imagemirror"
+	"github.com/openshift/rosa/cmd/create/kubeconfig"
 	"github.com/openshift/rosa/cmd/create/kubeletconfig"
 	"github.com/openshift/rosa/cmd/create/logforwarder"
 	"github.com/openshift/rosa/cmd/create/machinepool"
@@ -60,6 +61,7 @@ func init() {
 	Cmd.AddCommand(cluster.Cmd)
 	Cmd.AddCommand(iamserviceaccount.Cmd)
 	Cmd.AddCommand(idp.Cmd)
+	Cmd.AddCommand(kubeconfig.Cmd)
 	machinepool := machinepool.NewCreateMachinePoolCommand()
 	Cmd.AddCommand(machinepool)
 	Cmd.AddCommand(oidcconfig.Cmd)

@@ -86,5 +86,7 @@ func (v rosaVersion) IsLatest(version string) (*goVer.Version, bool, error) {
 }
 
 func ShouldRunCheck(cmd *cobra.Command) bool {
-	return !slices.Contains([]string{"version", "rosa-client"}, cmd.Use) && !output.HasFlag()
+	// get-token output is consumed by kubectl as an ExecCredential, so it must
+	// stay machine-clean.
+	return !slices.Contains([]string{"version", "rosa-client", "get-token"}, cmd.Use) && !output.HasFlag()
 }
